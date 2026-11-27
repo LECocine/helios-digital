@@ -24,7 +24,9 @@ export function esc(s) {
 export function telefonoWa(tel) {
   const d = String(tel ?? '').replace(/\D/g, '')
   if (d.startsWith('56')) return d
+  if (d.length === 10 && d.startsWith('0')) return `56${d.slice(1)}`
   if (d.length === 9) return `56${d}`
+  if (d.length === 8) return `569${d}`
   return d
 }
 

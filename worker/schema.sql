@@ -18,10 +18,16 @@ CREATE TABLE IF NOT EXISTS pedidos (
   empresa          TEXT,
   rut              TEXT,
   estado           TEXT NOT NULL DEFAULT 'creado', -- creado | pendiente | pagado | rechazado | reembolsado | revisar
-  mp_preference_id TEXT,
-  mp_payment_id    TEXT,
-  mp_status        TEXT,
-  correo_enviado   INTEGER NOT NULL DEFAULT 0
+  mp_preference_id    TEXT,
+  mp_payment_id       TEXT,
+  mp_status           TEXT,
+  correo_enviado      INTEGER NOT NULL DEFAULT 0,
+  saldo_estado        TEXT NOT NULL DEFAULT 'ninguno', -- ninguno | link_enviado | pagado | revisar | reembolsado
+  saldo_preference_id TEXT,
+  saldo_link          TEXT,
+  saldo_payment_id    TEXT,
+  saldo_pagado_en     TEXT,
+  saldo_correo_enviado INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_pedidos_estado ON pedidos(estado);
 CREATE INDEX IF NOT EXISTS idx_pedidos_creado ON pedidos(creado);

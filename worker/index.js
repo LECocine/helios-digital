@@ -85,7 +85,6 @@ async function crearCheckout(request, env) {
     planId: body.planId,
     cantidad: body.cantidad,
     mantencion: body.mantencion === true,
-    modalidad: body.modalidad,
   })
   if (!pedido) return json({ error: 'Plan no válido.' }, 400)
 
@@ -105,9 +104,7 @@ async function crearCheckout(request, env) {
   const items = [
     {
       id: pedido.plan.id,
-      title: `${pedido.plan.nombre}${pedido.cantidad > 1 ? ` x${pedido.cantidad}` : ''} · ${
-        pedido.modalidad === 'anticipo' ? 'Anticipo 50%' : 'Pago total'
-      }`,
+      title: `${pedido.plan.nombre}${pedido.cantidad > 1 ? ` x${pedido.cantidad}` : ''} · Pago total`,
       quantity: 1,
       currency_id: 'CLP',
       unit_price: pedido.proyectoHoy,
@@ -197,7 +194,7 @@ async function webhookMP(request, url, env) {
 
 class ErrorLecturaPago extends Error {}
 
-async function procesarPago(paymentId, env) {
+async function procesarPago(paymentId, env, pedidoEsperadoId = null) {
   const res = await fetch(`${MP_API}/v1/payments/${encodeURIComponent(paymentId)}`, {
     headers: { Authorization: `Bearer ${env.MP_ACCESS_TOKEN}` },
   })
@@ -212,6 +209,7 @@ async function procesarPago(paymentId, env) {
   // El pago del saldo usa la referencia "<pedido>-saldo"; el pago inicial usa solo "<pedido>"
   const esSaldo = ref.endsWith('-saldo')
   const pedidoId = esSaldo ? ref.slice(0, -'-saldo'.length) : ref
+  if (pedidoEsperadoId && pedidoId !== pedidoEsperadoId) return { pedidoId, noCoincide: true }
 
   const pedido = await env.DB.prepare('SELECT * FROM pedidos WHERE id = ?1').bind(pedidoId).first()
   if (!pedido) return null
@@ -260,11 +258,11 @@ async function verPedido(url, env) {
   const paymentId = url.searchParams.get('payment_id')
   if (paymentId && /^\d+$/.test(paymentId)) {
     // Si la consulta falla, igual se muestra el estado guardado; el aviso de Mercado Pago lo actualizará
-    const r = await procesarPago(paymentId, env).catch((err) => {
+    const r = await procesarPago(paymentId, env, id).catch((err) => {
       if (!(err instanceof ErrorLecturaPago)) throw err
       return null
     })
-    if (r && r.pedidoId !== id) return json({ error: 'Pedido no encontrado' }, 404)
+    if (r?.noCoincide) return json({ error: 'Pedido no encontrado' }, 404)
   }
 
   const p = await env.DB.prepare(

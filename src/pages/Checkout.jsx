@@ -32,7 +32,6 @@ export default function Checkout() {
   const [planId, setPlanId] = useState(PLANES.some((p) => p.id === inicial) ? inicial : 'landing')
   const [cantidad, setCantidad] = useState(1)
   const [mantencion, setMantencion] = useState(false)
-  const [modalidad, setModalidad] = useState('anticipo')
   const [cliente, setCliente] = useState({ nombre: '', correo: '', telefono: '', empresa: '', rut: '' })
   const [acepta, setAcepta] = useState(false)
   const [enviando, setEnviando] = useState(false)
@@ -43,8 +42,8 @@ export default function Checkout() {
   }, [])
 
   const pedido = useMemo(
-    () => calcularPedido({ planId, cantidad, mantencion, modalidad }),
-    [planId, cantidad, mantencion, modalidad],
+    () => calcularPedido({ planId, cantidad, mantencion }),
+    [planId, cantidad, mantencion],
   )
   const esTarjeta = planId === 'tarjeta'
   const set = (k) => (e) => setCliente((c) => ({ ...c, [k]: e.target.value }))
@@ -61,7 +60,7 @@ export default function Checkout() {
       const res = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ planId, cantidad, mantencion, modalidad: pedido.modalidad, cliente, aceptaTerminos: acepta }),
+        body: JSON.stringify({ planId, cantidad: Number(cantidad) || 1, mantencion, cliente, aceptaTerminos: acepta }),
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data.url) throw new Error(data.error || 'No pudimos iniciar el pago.')
@@ -110,13 +109,24 @@ export default function Checkout() {
               ))}
               {esTarjeta && (
                 <label className="flex items-center justify-between gap-4 rounded-2xl bg-arena p-4">
-                  <span className="font-semibold">Cantidad de tarjetas</span>
+                  <span className="flex flex-col">
+                    <span className="font-semibold">Cantidad de tarjetas</span>
+                    <span className="text-xs text-cafe">Mínimo 1 · Máximo {MAX_TARJETAS}</span>
+                  </span>
                   <input
                     type="number"
                     min="1"
                     max={MAX_TARJETAS}
                     value={cantidad}
-                    onChange={(e) => setCantidad(e.target.value)}
+                    onChange={(e) => {
+                      const v = e.target.value
+                      if (v === '') return setCantidad('')
+                      const n = parseInt(v, 10)
+                      if (!Number.isNaN(n)) setCantidad(Math.min(Math.max(n, 1), MAX_TARJETAS))
+                    }}
+                    onBlur={() => {
+                      if (cantidad === '' || Number(cantidad) < 1) setCantidad(1)
+                    }}
                     className={`${campo} w-24 text-center`}
                   />
                 </label>
@@ -152,37 +162,23 @@ export default function Checkout() {
             <fieldset className={tarjetaPaso}>
               <legend className="sr-only">Forma de pago</legend>
               <p className={tituloPaso} aria-hidden="true">{esTarjeta ? 'Paso 2' : 'Paso 3'} · Forma de pago</p>
-              {esTarjeta ? (
-                <div className="rounded-2xl border-2 border-terracota bg-arena p-4 sm:p-5">
-                  <p className="font-semibold">Pago total ahora</p>
-                  <p className="mt-1 text-[15px] text-cafe">Las tarjetas se pagan completas al comprar. No queda saldo pendiente.</p>
-                </div>
-              ) : (
-                <>
-                  <label className={opcion(modalidad === 'anticipo')}>
-                <input
-                  type="radio"
-                  name="modalidad"
-                  checked={modalidad === 'anticipo'}
-                  onChange={() => setModalidad('anticipo')}
-                  className="mt-1 h-5 w-5 shrink-0 accent-terracota"
-                />
-                <span className="flex flex-col gap-1">
-                  <span className="font-semibold">Anticipo 50% ahora</span>
-                  <span className="text-[15px] text-cafe">El otro 50% lo pagas contra entrega.</span>
-                </span>
-              </label>
-              <label className={opcion(modalidad === 'total')}>
-                <input
-                  type="radio"
-                  name="modalidad"
-                  checked={modalidad === 'total'}
-                  onChange={() => setModalidad('total')}
-                  className="mt-1 h-5 w-5 shrink-0 accent-terracota"
-                />
-                <span className="font-semibold">Pagar el total ahora</span>
-              </label>
-                </>
+              <div className="rounded-2xl border-2 border-terracota bg-arena p-4 sm:p-5">
+                <p className="font-semibold">Pago total ahora</p>
+                <p className="mt-1 text-[15px] text-cafe">Pagas el total en línea con Mercado Pago.</p>
+              </div>
+              {!esTarjeta && (
+                <a
+                  href={waLink(`Hola, me interesa el plan ${pedido.plan.nombre} y quiero consultar por el pago en dos partes.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-start gap-2 text-[15px] text-cafe"
+                >
+                  <MessageCircle size={18} className="mt-0.5 shrink-0 text-terracota" aria-hidden="true" />
+                  <span>
+                    ¿Prefieres pagar en dos partes? Es solo a pedido:{' '}
+                    <span className="font-semibold text-terracota-osc underline">coordínalo con un asesor por WhatsApp</span> antes de pagar.
+                  </span>
+                </a>
               )}
             </fieldset>
 
@@ -229,10 +225,9 @@ export default function Checkout() {
             {!esTarjeta && <Fila t="Dominio" v={clp(pedido.dominio)} tenue />}
             <hr className="my-1 border-white/15" />
             <div className="flex items-baseline justify-between gap-3">
-              <span className="font-semibold">Pagas hoy{pedido.modalidad === 'anticipo' ? ' (50%)' : ''}</span>
+              <span className="font-semibold">Pagas hoy</span>
               <span className="font-display text-[30px] font-bold">{clp(pedido.hoy)}</span>
             </div>
-            {pedido.saldo > 0 && <Fila t="Saldo contra entrega" v={clp(pedido.saldo)} tenue />}
             <p className="text-xs text-humo">Precios en CLP, IVA incluido.</p>
 
             <label className="mt-1 flex items-start gap-3 text-sm">

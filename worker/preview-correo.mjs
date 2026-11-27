@@ -4,22 +4,25 @@ import { correoCliente, correoAdmin, correoSaldoLink, correoSaldoPagado, correoA
 
 const base = {
   id: 'H-EJEMPLO1', plan_id: 'landing', plan_nombre: 'Landing Express', cantidad: 1, mantencion: 20000,
-  modalidad: 'anticipo', total: 370000, monto_hoy: 195000, saldo: 175000,
+  modalidad: 'total', total: 370000, monto_hoy: 370000, saldo: 0,
   nombre: 'Juan Pérez', correo: 'juan@ejemplo.cl', telefono: '+56 9 1234 5678', empresa: 'Taller Juan', rut: '12.345.678-9',
   mp_payment_id: '189463774087',
 }
+const conSaldo = {
+  ...base, modalidad: 'anticipo', monto_hoy: 195000, saldo: 175000,
+}
 const casos = {
   'cliente-landing': correoCliente(base),
-  'cliente-tarjetas': correoCliente({ ...base, plan_id: 'tarjeta', plan_nombre: 'Tarjeta Ejecutiva NFC', cantidad: 3, mantencion: 0, modalidad: 'total', total: 195000, monto_hoy: 195000, saldo: 0 }),
+  'cliente-tarjetas': correoCliente({ ...base, plan_id: 'tarjeta', plan_nombre: 'Tarjeta Ejecutiva NFC', cantidad: 3, mantencion: 0, total: 195000, monto_hoy: 195000 }),
   // Otro cliente con otros montos, para comprobar que nombre y valores cambian solos
   'cliente-corporativa-total': correoCliente({
     ...base, id: 'H-EJEMPLO2', plan_id: 'corporativa', plan_nombre: 'Web Corporativa + Cotizador', mantencion: 0,
-    modalidad: 'total', total: 490000, monto_hoy: 490000, saldo: 0, nombre: 'María Soto', rut: '', mp_payment_id: '189500000001',
+    total: 490000, monto_hoy: 490000, nombre: 'María Soto', rut: '', mp_payment_id: '189500000001',
   }),
   admin: correoAdmin(base),
-  'saldo-link': correoSaldoLink({ ...base, saldo_link: 'https://www.mercadopago.cl/checkout/v1/redirect?pref_id=EJEMPLO' }),
-  'saldo-pagado': correoSaldoPagado({ ...base, saldo_payment_id: '189500000777' }),
-  'saldo-admin': correoAdminSaldo({ ...base, saldo_payment_id: '189500000777' }),
+  'saldo-link': correoSaldoLink({ ...conSaldo, saldo_link: 'https://www.mercadopago.cl/checkout/v1/redirect?pref_id=EJEMPLO' }),
+  'saldo-pagado': correoSaldoPagado({ ...conSaldo, saldo_payment_id: '189500000777' }),
+  'saldo-admin': correoAdminSaldo({ ...conSaldo, saldo_payment_id: '189500000777' }),
 }
 mkdirSync('.preview', { recursive: true })
 for (const [nombre, c] of Object.entries(casos)) {

@@ -8,30 +8,27 @@ test('plan inexistente devuelve null', () => {
   assert.equal(calcularPedido({ planId: 'no-existe' }), null)
 })
 
-test('landing con anticipo: se cobra el 50% hoy y el resto queda de saldo', () => {
-  const p = calcularPedido({ planId: 'landing', modalidad: 'anticipo' })
-  assert.equal(p.modalidad, 'anticipo')
+test('landing: en línea se cobra el total, sin saldo', () => {
+  const p = calcularPedido({ planId: 'landing' })
+  assert.equal(p.modalidad, 'total')
   assert.equal(p.total, 350000)
-  assert.equal(p.hoy, 175000)
-  assert.equal(p.saldo, 175000)
-})
-
-test('landing con pago total: sin saldo', () => {
-  const p = calcularPedido({ planId: 'landing', modalidad: 'total' })
   assert.equal(p.hoy, 350000)
   assert.equal(p.saldo, 0)
 })
 
-test('modalidad desconocida se trata como anticipo', () => {
-  assert.equal(calcularPedido({ planId: 'corporativa', modalidad: 'cualquiera' }).modalidad, 'anticipo')
+test('pedir anticipo desde el navegador no rebaja el cobro', () => {
+  const p = calcularPedido({ planId: 'corporativa', modalidad: 'anticipo' })
+  assert.equal(p.modalidad, 'total')
+  assert.equal(p.hoy, 490000)
+  assert.equal(p.saldo, 0)
 })
 
-test('la mantención se paga completa hoy y no entra en el 50%', () => {
+test('la mantención se suma al total que se paga hoy', () => {
   const p = calcularPedido({ planId: 'corporativa', mantencion: true })
   assert.equal(p.mantencion, MANTENCION_ANUAL)
-  assert.equal(p.total, 490000 + MANTENCION_ANUAL)
-  assert.equal(p.hoy, 245000 + MANTENCION_ANUAL)
-  assert.equal(p.saldo, 245000)
+  assert.equal(p.hoy, 490000 + MANTENCION_ANUAL)
+  assert.equal(p.proyectoHoy + p.mantencion, p.hoy)
+  assert.equal(p.saldo, 0)
 })
 
 test('tarjetas: siempre pago total, sin mantención, cantidad multiplicada', () => {

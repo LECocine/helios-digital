@@ -1,8 +1,8 @@
 const PASOS = [
   { n: '01', t: 'Conversamos', d: 'Por WhatsApp o en persona. Entendemos tu negocio y qué necesitas lograr.', borde: 'border-terracota', num: 'text-terracota' },
-  { n: '02', t: 'Anticipo del 50%', d: 'Confirmas el plan y partimos de inmediato con tu proyecto.', borde: 'border-cobre', num: 'text-oxido' },
+  { n: '02', t: 'Confirmas tu plan', d: 'Pagas en línea y partimos con tu proyecto. Otra forma de pago: a pedido, con un asesor.', borde: 'border-cobre', num: 'text-oxido' },
   { n: '03', t: 'Web lista en 48–72 h', d: 'Te mostramos la página, ajustamos detalles y la publicamos.', borde: 'border-[#DDA36A]', num: 'text-[#8A5A2B]' },
-  { n: '04', t: '50% contra entrega', d: 'Pagas el resto cuando tu página está en línea. Sin mensualidades.', borde: 'border-sol', num: 'text-[#8A5A2B]' },
+  { n: '04', t: 'Entrega', d: 'Tu página queda en línea y recibes tu proyecto. Sin mensualidades.', borde: 'border-sol', num: 'text-[#8A5A2B]' },
 ]
 
 export default function Proceso() {

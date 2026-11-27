@@ -19,7 +19,7 @@ export const LEGAL = {
   comuna: 'Calama',
   region: 'Región de Antofagasta',
   // Fecha de la última actualización de términos y privacidad
-  actualizado: '18 de noviembre de 2026',
+  actualizado: '27 de noviembre de 2026',
 }
 
 // Precios publicados en CLP con IVA incluido (19%).
@@ -90,7 +90,7 @@ export const MANTENCION_ANUAL = 20000
 export const DOMINIO = 0
 export const MAX_TARJETAS = 50
 
-export function calcularPedido({ planId, cantidad = 1, mantencion = false, modalidad = 'anticipo' }) {
+export function calcularPedido({ planId, cantidad = 1, mantencion = false }) {
   const plan = PLANES.find((p) => p.id === planId)
   if (!plan) return null
   const esTarjeta = plan.id === 'tarjeta'
@@ -98,22 +98,18 @@ export function calcularPedido({ planId, cantidad = 1, mantencion = false, modal
   const subtotal = plan.precio * cant
   // La mantención anual solo aplica a sitios web (no a tarjetas sueltas)
   const mant = mantencion && !esTarjeta ? MANTENCION_ANUAL : 0
-  // Las tarjetas (página personal + NFC) siempre se pagan completas; el 50% aplica a landing y corporativa
-  const esAnticipo = !esTarjeta && modalidad !== 'total'
-  // El 50% aplica al proyecto; la mantención del primer año se paga completa
-  const proyectoHoy = esAnticipo ? Math.round(subtotal / 2) : subtotal
   const total = subtotal + mant + DOMINIO
-  const hoy = proyectoHoy + mant
+  // En línea siempre se paga el total. El pago en dos partes es solo a pedido y se coordina con un asesor.
   return {
     plan,
     cantidad: cant,
     subtotal,
     mantencion: mant,
     dominio: DOMINIO,
-    modalidad: esAnticipo ? 'anticipo' : 'total',
-    proyectoHoy,
+    modalidad: 'total',
+    proyectoHoy: subtotal,
     total,
-    hoy,
-    saldo: total - hoy,
+    hoy: total,
+    saldo: 0,
   }
 }

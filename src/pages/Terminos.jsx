@@ -7,7 +7,7 @@ export default function Terminos() {
       <section>
         <p>
           Estos términos regulan la contratación de los servicios de {NEGOCIO.marca}, marca comercial de la empresa que se
-          identifica abajo. Al aceptar una cotización o pagar el anticipo, declaras que leíste y aceptas estos términos.
+          identifica abajo. Al aceptar una cotización o pagar un servicio, declaras que leíste y aceptas estos términos.
         </p>
       </section>
 
@@ -54,10 +54,11 @@ export default function Terminos() {
       <section>
         <h2>4. Forma de pago</h2>
         <p>
-          En landing pages y sitios corporativos pagas el <strong>50% de anticipo</strong> para iniciar el proyecto y el{' '}
-          <strong>50% restante contra entrega</strong>, cuando el sitio está listo para publicarse. Las tarjetas
-          ejecutivas NFC contratadas solas se pagan <strong>completas al comprar</strong>. El pago es único: no hay
-          mensualidades de mantención.
+          Al contratar en línea pagas el <strong>total</strong> del servicio. En landing pages y sitios corporativos, el
+          pago en dos partes (<strong>50% de anticipo y 50% contra entrega</strong>) está disponible{' '}
+          <strong>solo a pedido</strong>: se coordina antes de pagar con un asesor por WhatsApp y queda indicado en la
+          cotización escrita. Las tarjetas ejecutivas NFC contratadas solas se pagan completas al comprar. El pago es
+          único: no hay mensualidades de mantención.
         </p>
         <p>
           Puedes pagar en línea en <a href="/checkout">helioswebs.site/checkout</a> a través de Mercado Pago (tarjetas de
@@ -69,7 +70,7 @@ export default function Terminos() {
       <section>
         <h2>5. Plazos de entrega</h2>
         <p>
-          El plazo de 48 a 72 horas hábiles corre desde que recibimos el anticipo y todo el material necesario (textos,
+          El plazo de 48 a 72 horas hábiles corre desde que recibimos el pago (el total o el anticipo acordado) y todo el material necesario (textos,
           logo, fotos, datos de contacto). Si el material llega incompleto o pides cambios de alcance, el plazo se ajusta y
           te avisamos la nueva fecha. Las tarjetas NFC dependen además del tiempo de impresión y despacho.
         </p>

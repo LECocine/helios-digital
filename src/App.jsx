@@ -46,15 +46,41 @@ function Inicio() {
 }
 
 const RUTAS = {
+  '/': Inicio,
   '/terminos': Terminos,
   '/privacidad': Privacidad,
   '/checkout': Checkout,
   '/checkout/resultado': CheckoutResultado,
 }
 
+function NoEncontrado() {
+  return (
+    <>
+      <Header />
+      <main id="contenido" className="mx-auto flex max-w-[640px] flex-col items-center gap-5 px-4 py-24 text-center sm:px-6">
+        <p className="text-sm font-semibold tracking-[0.14em] text-terracota-osc uppercase">Error 404</p>
+        <h1 className="font-display text-[36px] leading-tight font-bold tracking-tight sm:text-5xl">
+          Página no encontrada
+        </h1>
+        <p className="text-lg text-cafe">
+          El enlace que abriste no existe o cambió de dirección. Puedes volver al inicio o ir directo al checkout.
+        </p>
+        <div className="flex flex-wrap justify-center gap-3 pt-2">
+          <a href="/" className="rounded-full bg-noche px-6 py-3.5 font-semibold text-arena hover:bg-terracota">
+            Volver al inicio
+          </a>
+          <a href="/checkout" className="rounded-full border-[1.5px] border-tierra px-6 py-3.5 font-semibold text-tierra hover:bg-duna">
+            Ir a planes y pago
+          </a>
+        </div>
+      </main>
+    </>
+  )
+}
+
 export default function App() {
   const ruta = window.location.pathname.replace(/\/+$/, '') || '/'
-  const Pagina = RUTAS[ruta] ?? Inicio
+  const Pagina = RUTAS[ruta] ?? NoEncontrado
 
   return (
     <>

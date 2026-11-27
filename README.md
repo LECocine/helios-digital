@@ -128,13 +128,14 @@ npm run build && npx wrangler dev
 
 ## Cobrar el saldo (50% restante)
 
-Para landing y corporativa el cliente paga el 50% al comprar. Cuando el proyecto está listo, cobras el resto con un
+El checkout en línea cobra siempre el total, así que los pedidos nuevos no generan saldo. El pago en dos partes es
+solo a pedido y se coordina con un asesor por WhatsApp, fuera del checkout: esos cobros no quedan en la base y los
+comandos de esta sección no sirven para ellos. Solo aplican a pedidos que tengan saldo registrado: cobra el resto con un
 link de Mercado Pago atado al mismo pedido: al pagar, el pedido queda con `saldo_estado = pagado` y llegan los correos.
-(Las tarjetas se pagan completas, no tienen saldo.)
 
-### Una sola vez
+### Una sola vez (solo si creaste la base antes de existir el cobro de saldo)
 ```bash
-# 1. Agrega las columnas del saldo a la base ya creada
+# 1. Agrega las columnas del saldo a una base antigua (en bases nuevas ya vienen en schema.sql)
 npx wrangler d1 execute helios-pedidos --remote --file=worker/migracion-saldo.sql
 
 # 2. Crea una clave tuya (no la compartas) y guárdala en Cloudflare
