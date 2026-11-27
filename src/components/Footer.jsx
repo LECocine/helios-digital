@@ -1,5 +1,7 @@
 import { NEGOCIO, LEGAL } from '../data'
 
+const ANIO = new Date().getFullYear()
+
 export default function Footer() {
   const ubicacion = [LEGAL.domicilio, LEGAL.comuna, LEGAL.region].filter(Boolean).join(', ')
 
@@ -54,7 +56,7 @@ export default function Footer() {
             </a>
           </nav>
           <span>
-            © {new Date().getFullYear()} {LEGAL.razonSocial}. Precios en CLP, IVA incluido.
+            © {ANIO} {LEGAL.razonSocial}. Precios en CLP, IVA incluido.
           </span>
         </div>
       </div>

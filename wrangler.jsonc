@@ -20,6 +20,16 @@
   //   MP_WEBHOOK_SECRET clave secreta de webhooks de Mercado Pago
   //   RESEND_API_KEY    API key de Resend para los correos
   //   ADMIN_TOKEN       clave tuya para generar links de saldo (openssl rand -hex 24)
+  // Límite de solicitudes por IP para /api/checkout y /api/pedido (cada ruta cuenta por separado)
+  "ratelimits": [
+    {
+      "name": "LIMITE",
+      "namespace_id": "1001",
+      "simple": { "limit": 10, "period": 60 }
+    }
+  ],
+  // Tarea diaria (04:00 hora de Chile aprox.): borra pedidos que nunca llegaron a Mercado Pago
+  "triggers": { "crons": ["0 7 * * *"] },
   "d1_databases": [
     {
       "binding": "DB",

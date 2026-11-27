@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "preview:correo": "node worker/preview-correo.mjs",
     "saldo": "node worker/saldo.mjs",
-    "pedidos:saldo": "npx wrangler d1 execute helios-pedidos --remote --command \"SELECT id,nombre,plan_nombre,saldo,saldo_estado,creado FROM pedidos WHERE estado='pagado' AND saldo>0 AND saldo_estado!='pagado' ORDER BY creado\""
+    "pedidos:saldo": "npx wrangler d1 execute helios-pedidos --remote --command \"SELECT id,nombre,plan_nombre,saldo,saldo_estado,creado FROM pedidos WHERE estado='pagado' AND saldo>0 AND saldo_estado!='pagado' ORDER BY creado\"",
+    "test": "node --test test/"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -24,6 +25,10 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
     "oxlint": "^1.90.0",
-    "vite": "^8.3.6"
+    "vite": "^8.3.6",
+    "wrangler": "^4.169.0"
+  },
+  "allowScripts": {
+    "workerd@1.20261127.1": true
   }
 }

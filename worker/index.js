@@ -10,13 +10,22 @@ import { correoCliente, correoAdmin, correoSaldoLink, correoSaldoPagado, correoA
 
 const MP_API = 'https://api.mercadopago.com'
 
+// Pedidos que nunca llegaron a Mercado Pago (estado 'creado') se borran después de estos días
+const DIAS_PEDIDO_ABANDONADO = 30
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
     try {
-      if (url.pathname === '/api/checkout' && request.method === 'POST') return await crearCheckout(request, env)
+      if (url.pathname === '/api/checkout' && request.method === 'POST') {
+        if (!(await dentroDelLimite(request, env, 'checkout'))) return demasiadas()
+        return await crearCheckout(request, env)
+      }
       if (url.pathname === '/api/webhook-mp' && request.method === 'POST') return await webhookMP(request, url, env)
-      if (url.pathname === '/api/pedido' && request.method === 'GET') return await verPedido(url, env)
+      if (url.pathname === '/api/pedido' && request.method === 'GET') {
+        if (!(await dentroDelLimite(request, env, 'pedido'))) return demasiadas()
+        return await verPedido(url, env)
+      }
       if (url.pathname === '/api/admin/saldo' && request.method === 'POST') return await generarSaldo(request, env)
       if (url.pathname.startsWith('/api/')) return json({ error: 'No encontrado' }, 404)
     } catch (err) {
@@ -25,6 +34,28 @@ export default {
     }
     return env.ASSETS.fetch(request)
   },
+
+  // Tarea diaria (triggers.crons en wrangler.jsonc): borra pedidos abandonados
+  async scheduled(_evento, env) {
+    const r = await env.DB.prepare(
+      `DELETE FROM pedidos WHERE estado = 'creado' AND creado < datetime('now', ?1)`,
+    )
+      .bind(`-${DIAS_PEDIDO_ABANDONADO} days`)
+      .run()
+    console.log('Limpieza de pedidos abandonados', JSON.stringify({ borrados: r.meta.changes }))
+  },
+}
+
+// Límite por IP (binding LIMITE de Rate Limiting en wrangler.jsonc). Si el binding no existe, no limita.
+async function dentroDelLimite(request, env, ruta) {
+  if (!env.LIMITE) return true
+  const ip = request.headers.get('cf-connecting-ip') || 'sin-ip'
+  const { success } = await env.LIMITE.limit({ key: `${ruta}:${ip}` })
+  return success
+}
+
+function demasiadas() {
+  return json({ error: 'Demasiados intentos seguidos. Espera un minuto e inténtalo de nuevo.' }, 429)
 }
 
 // ---------- 1. Crear checkout ----------
@@ -134,11 +165,15 @@ async function webhookMP(request, url, env) {
   const tipo = url.searchParams.get('type') || cuerpo.type || url.searchParams.get('topic')
   const dataId = url.searchParams.get('data.id') || cuerpo?.data?.id || url.searchParams.get('id')
 
-  // Si Mercado Pago manda firma, se valida. De todas formas el pago se vuelve a consultar
+  // Con MP_WEBHOOK_SECRET configurado, la firma es obligatoria. Además el pago se vuelve a consultar
   // a la API de Mercado Pago con nuestro token, así que un aviso falso no puede marcar nada como pagado.
   const firma = request.headers.get('x-signature')
   console.log('Webhook MP recibido', JSON.stringify({ tipo, dataId, tieneFirma: !!firma, tieneSecreto: !!env.MP_WEBHOOK_SECRET }))
-  if (firma && env.MP_WEBHOOK_SECRET) {
+  if (env.MP_WEBHOOK_SECRET) {
+    if (!firma) {
+      console.warn('Webhook MP: llegó sin x-signature')
+      return json({ error: 'Falta la firma' }, 401)
+    }
     const r = await firmaValida(firma, request.headers.get('x-request-id'), dataId, env.MP_WEBHOOK_SECRET)
     if (!r.ok) {
       // Solo se registran los primeros 8 caracteres de cada firma, nunca la clave secreta
@@ -199,16 +234,8 @@ async function procesarPago(paymentId, env) {
     .run()
 
   if (estado === 'pagado') {
-    // Marca el correo como enviado de forma atómica para no mandarlo dos veces
-    const marca = await env.DB.prepare('UPDATE pedidos SET correo_enviado = 1 WHERE id = ?1 AND correo_enviado = 0')
-      .bind(pedidoId)
-      .run()
-    if (marca.meta.changes === 1) {
-      const ok = await enviarCorreos({ ...pedido, estado, mp_payment_id: String(pago.id) }, env)
-      if (!ok) {
-        await env.DB.prepare('UPDATE pedidos SET correo_enviado = 0 WHERE id = ?1').bind(pedidoId).run()
-      }
-    }
+    const p = { ...pedido, estado, mp_payment_id: String(pago.id) }
+    await enviarUnaVez(env, pedidoId, 'correo_enviado', (soloCliente) => enviarCorreos(p, env, soloCliente))
   }
   return { pedidoId, estado, pago }
 }
@@ -333,20 +360,18 @@ async function procesarPagoSaldo(pago, pedido, env) {
     .run()
 
   if (estado === 'pagado') {
-    const marca = await env.DB.prepare('UPDATE pedidos SET saldo_correo_enviado = 1 WHERE id = ?1 AND saldo_correo_enviado = 0')
-      .bind(pedidoId)
-      .run()
-    if (marca.meta.changes === 1) {
-      const ok = await enviarCorreosSaldo({ ...pedido, saldo_estado: estado, saldo_payment_id: String(pago.id) }, env)
-      if (!ok) await env.DB.prepare('UPDATE pedidos SET saldo_correo_enviado = 0 WHERE id = ?1').bind(pedidoId).run()
-    }
+    const p = { ...pedido, saldo_estado: estado, saldo_payment_id: String(pago.id) }
+    await enviarUnaVez(env, pedidoId, 'saldo_correo_enviado', (soloCliente) => enviarCorreosSaldo(p, env, soloCliente))
   }
   return { pedidoId, estado, pago }
 }
 
-// Compara hashes (no el texto) para que el tiempo de respuesta no filtre el token
 async function tokenValido(cabecera, secreto) {
-  const dado = String(cabecera ?? '').replace(/^Bearer\s+/i, '')
+  return iguales(String(cabecera ?? '').replace(/^Bearer\s+/i, ''), secreto)
+}
+
+// Compara hashes (no el texto) para que el tiempo de respuesta no filtre el valor esperado
+async function iguales(dado, secreto) {
   const enc = new TextEncoder()
   const [a, b] = await Promise.all([
     crypto.subtle.digest('SHA-256', enc.encode(dado)),
@@ -369,32 +394,45 @@ function enviarMail(env, to, mail, replyTo) {
   })
 }
 
-async function enviarCorreos(p, env) {
-  if (!env.RESEND_API_KEY) {
-    console.warn('RESEND_API_KEY no configurada: no se envían correos')
-    return true
+// Envía los correos de un pago una sola vez, aunque Mercado Pago repita el aviso.
+// Valores de la columna: 0 = nada enviado, 2 = admin enviado pero falta el cliente, 1 = todo enviado.
+// El UPDATE condicionado "reserva" el envío de forma atómica; si falla el del cliente, se reintenta
+// en el próximo aviso sin volver a mandar el del admin.
+async function enviarUnaVez(env, pedidoId, columna, enviar) {
+  for (const previo of [0, 2]) {
+    const marca = await env.DB.prepare(`UPDATE pedidos SET ${columna} = 1 WHERE id = ?1 AND ${columna} = ?2`)
+      .bind(pedidoId, previo)
+      .run()
+    if (marca.meta.changes !== 1) continue
+    const { cliente, admin } = await enviar(previo === 2)
+    if (!cliente) {
+      const nuevo = admin || previo === 2 ? 2 : 0
+      await env.DB.prepare(`UPDATE pedidos SET ${columna} = ?1 WHERE id = ?2`).bind(nuevo, pedidoId).run()
+    }
+    return
   }
-  const [r1, r2] = await Promise.all([
-    enviarMail(env, p.correo, correoCliente(p), env.EMAIL_ADMIN),
-    enviarMail(env, env.EMAIL_ADMIN, correoAdmin(p), p.correo),
-  ])
-  if (!r1.ok) console.error('Resend (cliente)', r1.status, await r1.text())
-  if (!r2.ok) console.error('Resend (admin)', r2.status, await r2.text())
-  return r1.ok
 }
 
-async function enviarCorreosSaldo(p, env) {
+async function enviarPar(env, p, mailCliente, mailAdmin, soloCliente, etiqueta) {
   if (!env.RESEND_API_KEY) {
     console.warn('RESEND_API_KEY no configurada: no se envían correos')
-    return true
+    return { cliente: true, admin: true }
   }
   const [r1, r2] = await Promise.all([
-    enviarMail(env, p.correo, correoSaldoPagado(p), env.EMAIL_ADMIN),
-    enviarMail(env, env.EMAIL_ADMIN, correoAdminSaldo(p), p.correo),
+    enviarMail(env, p.correo, mailCliente, env.EMAIL_ADMIN),
+    soloCliente ? null : enviarMail(env, env.EMAIL_ADMIN, mailAdmin, p.correo),
   ])
-  if (!r1.ok) console.error('Resend saldo (cliente)', r1.status, await r1.text())
-  if (!r2.ok) console.error('Resend saldo (admin)', r2.status, await r2.text())
-  return r1.ok
+  if (!r1.ok) console.error(`Resend ${etiqueta} (cliente)`, r1.status, await r1.text())
+  if (r2 && !r2.ok) console.error(`Resend ${etiqueta} (admin)`, r2.status, await r2.text())
+  return { cliente: r1.ok, admin: soloCliente || r2.ok }
+}
+
+function enviarCorreos(p, env, soloCliente) {
+  return enviarPar(env, p, correoCliente(p), correoAdmin(p), soloCliente, 'pago')
+}
+
+function enviarCorreosSaldo(p, env, soloCliente) {
+  return enviarPar(env, p, correoSaldoPagado(p), correoAdminSaldo(p), soloCliente, 'saldo')
 }
 
 async function enviarCorreoSaldoLink(p, env) {
@@ -426,7 +464,7 @@ async function firmaValida(xSignature, xRequestId, dataId, secret) {
   ])
   const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(manifest))
   const hex = [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, '0')).join('')
-  return { ok: hex === partes.v1, manifest, calculado: hex.slice(0, 8), recibido: String(partes.v1).slice(0, 8) }
+  return { ok: await iguales(hex, String(partes.v1).toLowerCase()), manifest, calculado: hex.slice(0, 8), recibido: String(partes.v1).slice(0, 8) }
 }
 
 function nuevoId() {

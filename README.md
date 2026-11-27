@@ -155,3 +155,14 @@ npm run saldo -- H-XXXXXXXX --regenerar    # link nuevo si el anterior se perdi�
 Estados de `saldo_estado`: `ninguno` (aún sin link), `link_enviado`, `pagado`, `revisar` (monto distinto: mirar a mano),
 `reembolsado`. Si el cliente paga dos veces con el mismo link, el segundo pago no se registra y queda en los logs
 (`wrangler tail`) para devolverlo a mano desde el panel de Mercado Pago.
+
+## Protecciones y mantenimiento
+
+- **Límite de intentos:** `/api/checkout` y `/api/pedido` aceptan hasta 10 solicitudes por minuto por IP
+  (binding `LIMITE` en `wrangler.jsonc`). Si se supera, responden 429.
+- **Firma del webhook:** si `MP_WEBHOOK_SECRET` está configurado, todo aviso sin firma válida se rechaza con 401.
+- **Correos:** si falla el correo al cliente, se reintenta en el siguiente aviso de Mercado Pago sin repetir el del admin
+  (`correo_enviado`: 0 = nada, 2 = solo admin, 1 = todo enviado; igual para `saldo_correo_enviado`).
+- **Limpieza diaria:** todos los días a las 07:00 UTC se borran los pedidos en estado `creado` (nunca llegaron a
+  Mercado Pago) con más de 30 días.
+- **Tests:** `npm test` revisa el cálculo de montos (`calcularPedido`).
