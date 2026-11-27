@@ -182,18 +182,29 @@ async function webhookMP(request, url, env) {
     }
   }
 
-  if (tipo === 'payment' && dataId) await procesarPago(String(dataId), env)
-  // Responder 200 rápido para que Mercado Pago no reintente
+  if (tipo === 'payment' && dataId) {
+    try {
+      await procesarPago(String(dataId), env)
+    } catch (err) {
+      if (!(err instanceof ErrorLecturaPago)) throw err
+      // No se pudo confirmar el pago: responder con error para que Mercado Pago reintente el aviso
+      return json({ error: 'No se pudo consultar el pago' }, 502)
+    }
+  }
+  // 200: aviso recibido, Mercado Pago no necesita reintentar
   return json({ ok: true })
 }
+
+class ErrorLecturaPago extends Error {}
 
 async function procesarPago(paymentId, env) {
   const res = await fetch(`${MP_API}/v1/payments/${encodeURIComponent(paymentId)}`, {
     headers: { Authorization: `Bearer ${env.MP_ACCESS_TOKEN}` },
   })
   if (!res.ok) {
+    // Incluye el 404: un pago recién creado o un token equivocado no deben dar el aviso por recibido
     console.error('No se pudo leer el pago', paymentId, res.status)
-    return null
+    throw new ErrorLecturaPago(`Mercado Pago respondió ${res.status}`)
   }
   const pago = await res.json()
   const ref = String(pago.external_reference ?? '')
@@ -248,7 +259,11 @@ async function verPedido(url, env) {
   // Si vuelve desde Mercado Pago con payment_id, sincronizamos por si el aviso aún no llega
   const paymentId = url.searchParams.get('payment_id')
   if (paymentId && /^\d+$/.test(paymentId)) {
-    const r = await procesarPago(paymentId, env)
+    // Si la consulta falla, igual se muestra el estado guardado; el aviso de Mercado Pago lo actualizará
+    const r = await procesarPago(paymentId, env).catch((err) => {
+      if (!(err instanceof ErrorLecturaPago)) throw err
+      return null
+    })
     if (r && r.pedidoId !== id) return json({ error: 'Pedido no encontrado' }, 404)
   }
 

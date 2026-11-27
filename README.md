@@ -161,6 +161,8 @@ Estados de `saldo_estado`: `ninguno` (aún sin link), `link_enviado`, `pagado`, 
 - **Límite de intentos:** `/api/checkout` y `/api/pedido` aceptan hasta 10 solicitudes por minuto por IP
   (binding `LIMITE` en `wrangler.jsonc`). Si se supera, responden 429.
 - **Firma del webhook:** si `MP_WEBHOOK_SECRET` está configurado, todo aviso sin firma válida se rechaza con 401.
+- **Reintento de avisos:** si no se puede consultar el pago en Mercado Pago, el webhook responde 502 para que el
+  aviso se reintente. Una simulación del panel con un ID de pago inventado también responde 502.
 - **Correos:** si falla el correo al cliente, se reintenta en el siguiente aviso de Mercado Pago sin repetir el del admin
   (`correo_enviado`: 0 = nada, 2 = solo admin, 1 = todo enviado; igual para `saldo_correo_enviado`).
 - **Limpieza diaria:** todos los días a las 07:00 UTC se borran los pedidos en estado `creado` (nunca llegaron a
