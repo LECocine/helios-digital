@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+---
+<Base titulo="Página no encontrada · Helios" descripcion="La página que buscas no existe.">
+  <main class="no-encontrada">
+    <Logo variante="icono" tono="claro" class="icono" />
+    <h1>Aquí solo hay desierto.</h1>
+    <p>La página que buscas no existe o cambió de lugar.</p>
+    <a class="boton" href="/">Volver al inicio</a>
+  </main>
+</Base>
+<style>
+  .no-encontrada { min-height: 100svh; display: grid; place-content: center; justify-items: start; gap: 1.2rem; padding: var(--margen); background: var(--carbon); color: var(--arena); }
+  .icono { width: 72px; }
+  h1 { font-size: clamp(2.4rem, 7vw, 5rem); }
+</style>

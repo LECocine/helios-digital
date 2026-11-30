@@ -1,0 +1,19 @@
+# Dependencias y build
+node_modules
+dist
+.astro
+
+# Cloudflare local
+.wrangler
+.dev.vars*
+
+# Skills instaladas con asm (se reinstalan con helios-landing.bundle.json)
+.claude/skills
+.antigravity
+
+# Sistema y editores
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.log

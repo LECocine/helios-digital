@@ -1,0 +1,32 @@
+---
+import Logo from './Logo.astro';
+import { SITIO } from '../data/sitio';
+const anio = new Date().getFullYear();
+---
+<footer class="pie">
+  <div class="envoltura pie__grilla">
+    <div>
+      <Logo tono="claro" class="pie__logo" />
+      <p class="pie__dato">{SITIO.razonSocial} · RUT {SITIO.rut}</p>
+      <p class="pie__dato">{SITIO.domicilio}, {SITIO.comuna}, {SITIO.region}</p>
+    </div>
+    <nav aria-label="Enlaces legales" class="pie__links">
+      <a href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a>
+      <a href="/terminos">Términos y condiciones</a>
+      <a href="/privacidad">Política de privacidad</a>
+      <a href="/envios">Política de envíos</a>
+    </nav>
+  </div>
+  <p class="envoltura pie__copy">© {anio} {SITIO.razonSocial}. Hecho en Calama.</p>
+</footer>
+
+<style>
+  .pie { background: var(--carbon); color: var(--arena); padding-block: 4rem 2rem; }
+  .pie__grilla { display: flex; flex-wrap: wrap; gap: 2.5rem; justify-content: space-between; }
+  .pie__logo { height: 48px; width: auto; margin-bottom: 1rem; }
+  .pie__dato { color: #b9a796; font-size: 0.9rem; }
+  .pie__links { display: grid; gap: 0.5rem; font-size: 0.95rem; }
+  .pie__links a { text-decoration: none; color: var(--arena); }
+  .pie__links a:hover { color: var(--ambar); }
+  .pie__copy { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #3a322c; color: #8c7b6c; font-size: 0.85rem; }
+</style>

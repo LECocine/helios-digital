@@ -1,0 +1,27 @@
+---
+// Logo "Sol de Atacama": sol que asoma sobre el horizonte.
+interface Props { variante?: 'completo' | 'icono'; tono?: 'claro' | 'oscuro'; class?: string }
+const { variante = 'completo', tono = 'oscuro', class: clase } = Astro.props;
+const tinta = tono === 'oscuro' ? '#1f1b18' : '#f3e9dc';
+---
+{variante === 'icono' ? (
+  <svg class={clase} viewBox="0 0 64 64" role="img" aria-label="Helios">
+    <path d="M16 40a16 16 0 0 1 32 0z" fill="#c4532a" />
+    <g stroke="#c4532a" stroke-width="3.5" stroke-linecap="round">
+      <line x1="32" y1="10" x2="32" y2="17" /><line x1="12" y1="19" x2="17" y2="24" />
+      <line x1="52" y1="19" x2="47" y2="24" /><line x1="6" y1="40" x2="11" y2="40" /><line x1="53" y1="40" x2="58" y2="40" />
+    </g>
+    <line x1="10" y1="47" x2="54" y2="47" stroke={tinta} stroke-width="3.5" stroke-linecap="round" />
+  </svg>
+) : (
+  <svg class={clase} viewBox="0 0 220 64" role="img" aria-label="Helios, Servicios SpA">
+    <path d="M16 40a16 16 0 0 1 32 0z" fill="#c4532a" />
+    <g stroke="#c4532a" stroke-width="3.5" stroke-linecap="round">
+      <line x1="32" y1="10" x2="32" y2="17" /><line x1="12" y1="19" x2="17" y2="24" />
+      <line x1="52" y1="19" x2="47" y2="24" /><line x1="6" y1="40" x2="11" y2="40" /><line x1="53" y1="40" x2="58" y2="40" />
+    </g>
+    <line x1="10" y1="47" x2="54" y2="47" stroke={tinta} stroke-width="3.5" stroke-linecap="round" />
+    <text x="70" y="42" font-family="Fraunces Variable, Georgia, serif" font-size="32" font-weight="420" fill={tinta} letter-spacing="-0.5">helios</text>
+    <text x="72" y="57" font-family="Inter Variable, sans-serif" font-size="8.5" font-weight="600" letter-spacing="2.6" fill={tono === 'oscuro' ? '#6b5b4e' : '#e8a33d'}>SERVICIOS SPA</text>
+  </svg>
+)}

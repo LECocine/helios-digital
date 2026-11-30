@@ -1,0 +1,31 @@
+---
+import Base from './Base.astro';
+import Logo from '../components/Logo.astro';
+import Pie from '../components/Pie.astro';
+import { SITIO } from '../data/sitio';
+
+interface Props { titulo: string; descripcion: string }
+const { titulo, descripcion } = Astro.props;
+---
+<Base titulo={`${titulo} · ${SITIO.razonSocial}`} descripcion={descripcion}>
+  <header class="envoltura cabecera">
+    <a href="/" aria-label="Volver al inicio"><Logo class="logo" /></a>
+  </header>
+  <main class="envoltura legal">
+    <h1>{titulo}</h1>
+    <p class="actualizado">Última actualización: {SITIO.legalActualizado}</p>
+    <slot />
+  </main>
+  <Pie />
+</Base>
+
+<style>
+  .cabecera { padding-block: 1.5rem; }
+  .logo { height: 44px; width: auto; }
+  .legal { max-width: 70ch; padding-block: 3rem 6rem; }
+  .legal h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin-bottom: 0.5rem; }
+  .actualizado { color: var(--tinta-suave); font-size: 0.9rem; margin-bottom: 2.5rem; }
+  .legal :global(h2) { font-size: 1.5rem; margin: 2.5rem 0 0.75rem; }
+  .legal :global(p), .legal :global(li) { margin-bottom: 0.9rem; }
+  .legal :global(ul) { padding-left: 1.2rem; }
+</style>

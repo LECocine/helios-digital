@@ -1,0 +1,97 @@
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/inter';
+
+/* Sistema "Sol de Atacama" */
+:root {
+  --terracota: #c4532a;
+  --terracota-oscuro: #8f3518;
+  --arena: #f3e9dc;
+  --arena-2: #eadbc6;
+  --carbon: #1f1b18;
+  --carbon-2: #2b2521;
+  --ambar: #e8a33d;
+  --cobre: #b06a3b;
+  --tinta-suave: #6b5b4e;
+
+  --serif: 'Fraunces Variable', Georgia, serif;
+  --sans: 'Inter Variable', system-ui, sans-serif;
+
+  --ancho: min(1180px, 100% - 2 * var(--margen));
+  --margen: clamp(1.25rem, 4vw, 3rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--arena);
+  color: var(--carbon);
+  font-family: var(--sans);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 420;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+img, svg, canvas { display: block; max-width: 100%; }
+
+:focus-visible {
+  outline: 2px solid var(--ambar);
+  outline-offset: 3px;
+}
+
+.envoltura { width: var(--ancho); margin-inline: auto; }
+
+.etiqueta {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terracota);
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.95em 1.5em;
+  border-radius: 999px;
+  background: var(--terracota);
+  color: #fff6ee;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.boton:hover { background: var(--terracota-oscuro); transform: translateY(-2px); }
+.boton--linea { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.boton--linea:hover { background: rgba(255, 246, 238, 0.08); }
+
+/* Máscara para títulos que suben palabra por palabra */
+.mascara { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.palabra { display: inline-block; will-change: transform; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

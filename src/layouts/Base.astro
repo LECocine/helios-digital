@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+import { SITIO } from '../data/sitio';
+
+interface Props { titulo: string; descripcion: string; tema?: 'arena' | 'carbon' }
+const { titulo, descripcion, tema = 'arena' } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: SITIO.razonSocial,
+  url: SITIO.url,
+  email: SITIO.correo,
+  telephone: `+${SITIO.whatsapp}`,
+  taxID: SITIO.rut,
+  areaServed: 'CL',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITIO.domicilio,
+    addressLocality: SITIO.comuna,
+    addressRegion: SITIO.region,
+    addressCountry: 'CL',
+  },
+};
+---
+<!doctype html>
+<html lang="es-CL" data-tema={tema}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#1f1b18" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content={SITIO.razonSocial} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

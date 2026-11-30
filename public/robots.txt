@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://helioswebs.site/sitemap-index.xml

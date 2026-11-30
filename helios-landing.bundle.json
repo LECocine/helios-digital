@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "helios-landing",
+  "description": "Skills para la landing corporativa de Servicios Helios SpA: historia con scroll y 3D, estética Sol de Atacama anti-slop, Astro en Cloudflare.",
+  "author": "find-me-skills",
+  "createdAt": "2026-11-30T20:32:38.000Z",
+  "tags": ["landing", "3d", "scroll", "astro", "cloudflare", "anti-slop"],
+  "skills": [
+    {"name": "copywriting", "installUrl": "github:coreyhaines31/marketingskills:skills/copywriting", "description": "Textos en español de cada capítulo, sin frases vacías"},
+    {"name": "logo-designer", "installUrl": "github:luongnv89/skills:extras/logo-designer", "description": "Logo SVG Sol de Atacama con 7 variantes"},
+    {"name": "anti-ui-slop", "installUrl": "github:sickn33/antigravity-awesome-skills:skills/anti-ui-slop", "description": "Evita el look genérico de IA y respeta el sistema visual"},
+    {"name": "astro", "installUrl": "github:sickn33/antigravity-awesome-skills:skills/astro", "description": "Proyecto Astro con islas: JS solo donde hay 3D"},
+    {"name": "epic-design", "installUrl": "github:alirezarezvani/claude-skills:.codex/skills/epic-design", "description": "Experiencia cinematográfica con scroll y parallax"},
+    {"name": "gsap-framer-scroll-animation", "installUrl": "github:github/awesome-copilot:skills/gsap-framer-scroll-animation", "description": "GSAP ScrollTrigger para amarrar escenas al scroll"},
+    {"name": "threejs-fundamentals", "installUrl": "github:cloudai-x/threejs-skills:skills/threejs-fundamentals", "description": "Escena, cámara y renderizador Three.js"},
+    {"name": "threejs-loaders", "installUrl": "github:cloudai-x/threejs-skills:skills/threejs-loaders", "description": "Carga de modelos GLB estándar y texturas"},
+    {"name": "threejs-lighting", "installUrl": "github:cloudai-x/threejs-skills:skills/threejs-lighting", "description": "Luz cálida de atardecer en el desierto"},
+    {"name": "animation-performance", "installUrl": "github:emilkowalski/skills:skills/animation-performance", "description": "Animaciones fluidas en celular"},
+    {"name": "seo-ai-optimizer", "installUrl": "github:luongnv89/skills:extras/seo-ai-optimizer", "description": "SEO técnico y legibilidad para buscadores con IA"},
+    {"name": "cloudflare-deploy", "installUrl": "github:openai/skills:skills/.curated/cloudflare-deploy", "description": "Publicación en Cloudflare Workers o Pages"},
+    {"name": "web-design-reviewer", "installUrl": "github:github/awesome-copilot:skills/web-design-reviewer", "description": "Revisión visual final del sitio publicado"}
+  ]
+}
