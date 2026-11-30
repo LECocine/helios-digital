@@ -2,16 +2,16 @@
 // Mantener las claves y la forma de los objetos; los componentes las leen tal cual.
 
 export const META = {
-  titulo: 'Helios: tecnología para pymes en Calama',
+  titulo: 'Helios: tecnología para pymes de Chile y Latinoamérica',
   descripcion:
-    'Sitios web, pagos en línea con Mercado Pago, nube y soporte por WhatsApp para pymes de Calama y todo Chile. Cuéntanos qué te quita tiempo.',
+    'Sitios web, pagos en línea, nube y soporte por WhatsApp para pymes de Chile y Latinoamérica, desde el norte de Chile. Cuéntanos qué te quita tiempo.',
 };
 
 export const CAP01_AMANECER = {
   etiqueta: 'Capítulo 01 · Amanecer',
   titulo: 'Tu negocio, también abierto en internet',
   bajada:
-    'Somos Servicios Helios, de Calama. Armamos sitios web, cobros en línea y la tecnología de fondo para almacenes, ferreterías y consultas de todo Chile.',
+    'Somos Servicios Helios, desde el norte de Chile. Armamos sitios web, cobros en línea y la tecnología de fondo para almacenes, ferreterías y consultas en Chile y Latinoamérica.',
   cta: 'Cuéntanos de tu negocio',
   pista: 'Baja para ver la historia',
 };
