@@ -1,6 +1,60 @@
 ---
 import Legal from '../layouts/Legal.astro';
+import { SITIO } from '../data/sitio';
 ---
 <Legal titulo="Política de privacidad" descripcion="Política de privacidad de Servicios Helios SpA.">
-  <p>Contenido en preparación.</p>
+  {/* Borrador: revisar con un abogado antes de publicar */}
+  <h2>1. Responsable de los datos</h2>
+  <p>
+    El responsable del tratamiento de tus datos personales es {SITIO.razonSocial}, RUT {SITIO.rut}, con domicilio en
+    {SITIO.domicilio}, {SITIO.comuna}. Contacto: {SITIO.correo}.
+  </p>
+
+  <h2>2. Qué datos recibimos</h2>
+  <ul>
+    <li>Los que nos entregas al escribirnos por WhatsApp o correo: nombre, teléfono, correo y lo que nos cuentes de tu negocio.</li>
+    <li>Los necesarios para cotizar, ejecutar y cobrar un servicio: razón social, RUT, datos de facturación y de contacto.</li>
+    <li>Este sitio no pide que crees una cuenta ni tiene formularios de registro.</li>
+  </ul>
+
+  <h2>3. Para qué los usamos</h2>
+  <ul>
+    <li>Responder tus consultas y enviarte cotizaciones.</li>
+    <li>Prestar los servicios que contrates, facturar y darte soporte.</li>
+    <li>Cumplir obligaciones legales y tributarias.</li>
+  </ul>
+  <p>No vendemos ni arrendamos tus datos, y no los usamos para fines distintos de los indicados sin avisarte antes.</p>
+
+  <h2>4. Proveedores que intervienen</h2>
+  <p>
+    Para operar usamos servicios de terceros que pueden procesar datos por cuenta nuestra: Cloudflare (alojamiento y red
+    del sitio), WhatsApp (mensajería) y nuestro proveedor de correo electrónico. Algunos de ellos pueden estar fuera de
+    Chile. Solo compartimos con ellos lo necesario para prestar el servicio.
+  </p>
+
+  <h2>5. Cuánto tiempo los guardamos</h2>
+  <p>
+    Conservamos los datos mientras sean necesarios para las finalidades indicadas y por los plazos que exijan las normas
+    tributarias y contables. Después los eliminamos o anonimizamos.
+  </p>
+
+  <h2>6. Tus derechos</h2>
+  <p>
+    De acuerdo con la Ley N° 19.628 y la Ley N° 21.719, puedes solicitar acceso a tus datos, su rectificación,
+    supresión, oposición a su tratamiento y portabilidad, así como bloquear su uso en los casos que la ley permite.
+  </p>
+  <p>
+    Para ejercerlos, escribe a {SITIO.correo} indicando tu nombre y qué derecho quieres ejercer. Podemos pedirte
+    acreditar tu identidad. Responderemos dentro de los plazos que fija la ley. Si no quedas conforme, puedes recurrir a la
+    autoridad de protección de datos competente.
+  </p>
+
+  <h2>7. Seguridad</h2>
+  <p>
+    Aplicamos medidas razonables para proteger la información, como acceso restringido y conexiones cifradas. Ningún
+    sistema es completamente infalible, por eso limitamos los datos que pedimos al mínimo necesario.
+  </p>
+
+  <h2>8. Cambios</h2>
+  <p>Si actualizamos esta política, cambiará la fecha que aparece al inicio de la página.</p>
 </Legal>
