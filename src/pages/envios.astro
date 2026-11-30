@@ -1,6 +1,48 @@
 ---
 import Legal from '../layouts/Legal.astro';
+import { SITIO } from '../data/sitio';
 ---
 <Legal titulo="Política de envíos" descripcion="Política de envíos de Servicios Helios SpA.">
-  <p>Contenido en preparación.</p>
+  {/* Borrador: revisar con un abogado antes de publicar */}
+  <h2>1. Servicios digitales</h2>
+  <p>
+    La mayoría de nuestros servicios se entregan en forma digital: sitios web, configuraciones, accesos y
+    documentación. No requieren despacho. Te los entregamos por correo, por un enlace o directamente en el sistema
+    acordado, y los plazos son los de la cotización.
+  </p>
+
+  <h2>2. Despacho físico</h2>
+  <p>
+    Si un trabajo incluye un producto físico, lo despachamos desde {SITIO.comuna} a todo Chile mediante courier. El
+    courier y el tipo de servicio se informan al coordinar el pedido.
+  </p>
+
+  <h2>3. Plazos estimados</h2>
+  <ul>
+    <li>Preparación del envío: se informa en la cotización, una vez confirmado el pago.</li>
+    <li>Tránsito: depende del courier y del destino. Entrega el número de seguimiento apenas despachemos.</li>
+    <li>Los plazos son estimados y pueden variar por causas ajenas a nosotros, como clima o cierres de rutas.</li>
+  </ul>
+
+  <h2>4. Costo del envío</h2>
+  <p>El costo del despacho se informa antes de que pagues y se suma al total de la cotización. No cobramos cargos que no hayas visto antes.</p>
+
+  <h2>5. Recepción</h2>
+  <p>
+    Revisa el paquete al recibirlo. Si llega dañado o incompleto, avísanos dentro de las 48 horas siguientes a
+    {SITIO.correo}, con fotos, para gestionarlo con el courier.
+  </p>
+
+  <h2>6. Retracto, cambios y devoluciones</h2>
+  <p>
+    Se aplica la Ley N° 19.496 sobre Protección de los Derechos de los Consumidores. En las compras a distancia puedes
+    ejercer el derecho de retracto dentro de los 10 días siguientes a la recepción del producto, salvo las excepciones
+    que establece la ley. Los servicios ya prestados o los trabajos hechos a tu medida, una vez ejecutados con tu
+    acuerdo, tienen las excepciones que la ley contempla. Si el producto o servicio presenta fallas, tienes los
+    derechos de garantía legal que la ley te reconoce.
+  </p>
+  <p>Para pedir un retracto o devolución escríbenos a {SITIO.correo} con tu nombre y el detalle de la compra.</p>
+
+  <h2>7. Contacto</h2>
+  <p>Dudas sobre una entrega: {SITIO.correo} o WhatsApp {SITIO.whatsappVisible}.</p>
 </Legal>

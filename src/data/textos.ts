@@ -1,70 +1,72 @@
-// Todos los textos de la historia. Borrador inicial: lo reescribe el agente de copy.
+// Todos los textos de la historia.
 // Mantener las claves y la forma de los objetos; los componentes las leen tal cual.
 
 export const META = {
-  titulo: 'Helios · Tecnología para pymes, hecha en Calama',
+  titulo: 'Helios: tecnología para pymes en Calama',
   descripcion:
-    'Servicios Helios SpA lleva a las pymes chilenas al mundo digital: sitios web, pagos en línea, nube y automatización. Desde Calama para todo Chile.',
+    'Sitios web, pagos en línea con Mercado Pago, nube y soporte por WhatsApp para pymes de Calama y todo Chile. Cuéntanos qué te quita tiempo.',
 };
 
 export const CAP01_AMANECER = {
   etiqueta: 'Capítulo 01 · Amanecer',
-  titulo: 'Tecnología hecha en Calama para pymes de todo Chile',
-  bajada: 'Somos Servicios Helios. Llevamos a negocios reales al mundo digital, sin humo y con plazos claros.',
+  titulo: 'Tu negocio, también abierto en internet',
+  bajada:
+    'Somos Servicios Helios, de Calama. Armamos sitios web, cobros en línea y la tecnología de fondo para almacenes, ferreterías y consultas de todo Chile.',
   cta: 'Cuéntanos de tu negocio',
   pista: 'Baja para ver la historia',
 };
 
 export const CAP02_PROBLEMA = {
   etiqueta: 'Capítulo 02 · El día a día',
-  titulo: 'Tu negocio funciona. Pero todo pasa por ti.',
+  titulo: 'Tu negocio funciona, pero todo pasa por ti.',
   bajada:
-    'Pedidos en un cuaderno, cobros por transferencia que hay que revisar uno por uno, clientes que te buscan en Google y no te encuentran.',
+    'Los pedidos van en un cuaderno, los pagos hay que revisarlos uno por uno en la cartola y, cuando alguien te busca en Google, no te encuentra.',
   escenas: [
-    { objeto: 'Cuaderno', texto: 'Los pedidos viven en papel y en tu memoria.' },
-    { objeto: 'WhatsApp', texto: 'Cada consulta es un mensaje que respondes a mano.' },
-    { objeto: 'Planilla', texto: 'Las cuentas cuadran a fin de mes, si cuadran.' },
+    { objeto: 'Cuaderno', texto: 'Los pedidos están anotados a mano y, si lo pierdes, se pierden contigo.' },
+    { objeto: 'Boletas y transferencias', texto: 'Al cierre del día revisas cada pago contra la cartola.' },
+    { objeto: 'Caja registradora', texto: 'Vendes bien en el local, pero afuera nadie sabe que existes.' },
   ],
 };
 
 export const CAP03_TRANSFORMACION = {
   etiqueta: 'Capítulo 03 · El cambio',
-  titulo: 'Lo mismo que ya haces, pero trabajando para ti.',
-  bajada: 'No cambiamos tu negocio. Le ponemos herramientas para que crezca sin que tú tengas que estar en todo.',
+  titulo: 'Lo que ya haces, ordenado y a la vista.',
+  bajada:
+    'No cambiamos cómo trabajas. Pasamos a un sistema lo que hoy llevas en papel y en la cabeza, para que no dependa de que estés tú.',
   pares: [
-    { antes: 'Cuaderno de pedidos', despues: 'Panel de pedidos en línea' },
-    { antes: 'Transferencia y pantallazo', despues: 'Cobro con link de pago' },
-    { antes: 'Nadie te encuentra', despues: 'Tu negocio aparece en Google' },
+    { antes: 'Cuaderno de pedidos', despues: 'Panel de pedidos' },
+    { antes: 'Boletas y transferencias', despues: 'Link de pago' },
+    { antes: 'Caja registradora', despues: 'Aparecer en Google y Maps' },
   ],
 };
 
 export const CAP04_SERVICIOS = {
   etiqueta: 'Capítulo 04 · Lo que hacemos',
-  titulo: 'Cinco cosas, bien hechas.',
+  titulo: 'Cinco servicios, bien hechos.',
   servicios: [
-    { id: 'web', nombre: 'Sitios web y tiendas', texto: 'Páginas rápidas que explican lo que vendes y reciben pedidos.' },
-    { id: 'pagos', nombre: 'Pagos en línea', texto: 'Integramos Mercado Pago y transferencias para cobrar sin perseguir a nadie.' },
-    { id: 'nube', nombre: 'Nube y dominio', texto: 'Tu dominio, tus correos y tu sitio en Cloudflare, seguros y sin caídas.' },
-    { id: 'auto', nombre: 'Automatización', texto: 'Avisos, respaldos y reportes que se hacen solos.' },
-    { id: 'soporte', nombre: 'Soporte cercano', texto: 'Una persona que conoce tu negocio y responde por WhatsApp.' },
+    { id: 'web', nombre: 'Sitios web y tiendas', texto: 'Una página que muestra lo que vendes, dónde estás y cómo contactarte, y una tienda si quieres vender en línea.' },
+    { id: 'pagos', nombre: 'Pagos en línea', texto: 'Conectamos Mercado Pago para que tus clientes paguen con tarjeta o transferencia desde un link.' },
+    { id: 'nube', nombre: 'Nube y dominio', texto: 'Dejamos tu dominio, tu correo con tu propio nombre y tu sitio en Cloudflare, con todo a tu nombre.' },
+    { id: 'auto', nombre: 'Automatización', texto: 'Respuestas a consultas frecuentes, avisos de pedidos y respaldos que se hacen sin que los pidas.' },
+    { id: 'soporte', nombre: 'Soporte cercano', texto: 'Si algo falla o tienes una duda, nos escribes por WhatsApp y te responde una persona.' },
   ],
 };
 
 export const CAP05_PROCESO = {
   etiqueta: 'Capítulo 05 · Cómo trabajamos',
-  titulo: 'Cuatro pasos, sin sorpresas.',
+  titulo: 'Cuatro pasos, con plazos claros.',
   pasos: [
     { n: '01', nombre: 'Diagnóstico', texto: 'Conversamos de tu negocio y vemos qué te quita más tiempo.', plazo: '1 reunión' },
-    { n: '02', nombre: 'Propuesta', texto: 'Te enviamos qué haremos, cuánto cuesta y cuándo estará listo.', plazo: '48 horas' },
-    { n: '03', nombre: 'Implementación', texto: 'Construimos, probamos contigo y lo dejamos funcionando.', plazo: '1 a 4 semanas' },
-    { n: '04', nombre: 'Acompañamiento', texto: 'Te enseñamos a usarlo y seguimos disponibles.', plazo: 'Continuo' },
+    { n: '02', nombre: 'Propuesta', texto: 'Te enviamos por escrito qué haremos, cuánto cuesta y cuándo estaría listo.', plazo: 'Hasta 3 días hábiles' },
+    { n: '03', nombre: 'Implementación', texto: 'Construimos, lo revisas con nosotros y lo dejamos funcionando.', plazo: 'De 2 a 6 semanas según el proyecto' },
+    { n: '04', nombre: 'Acompañamiento', texto: 'Te enseñamos a usarlo y quedamos disponibles por WhatsApp.', plazo: 'Después de la entrega' },
   ],
 };
 
 export const CAP06_CONTACTO = {
   etiqueta: 'Capítulo 06 · Hablemos',
-  titulo: '¿Qué le quita más tiempo a tu negocio hoy?',
-  bajada: 'Escríbenos y lo conversamos. Respondemos el mismo día hábil.',
+  titulo: '¿Qué te quita más tiempo en tu negocio hoy?',
+  bajada: 'Cuéntanoslo por WhatsApp o por correo. Te respondemos en horario hábil.',
   ctaWhatsapp: 'Escribir por WhatsApp',
   mensajeWhatsapp: 'Hola Helios, tengo una pyme y quiero conversar sobre digitalizarla.',
   ctaCorreo: 'Enviar un correo',

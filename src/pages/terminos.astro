@@ -1,6 +1,83 @@
 ---
 import Legal from '../layouts/Legal.astro';
+import { SITIO } from '../data/sitio';
 ---
 <Legal titulo="Términos y condiciones" descripcion="Términos y condiciones de Servicios Helios SpA.">
-  <p>Contenido en preparación.</p>
+  {/* Borrador: revisar con un abogado antes de publicar */}
+  <h2>1. Quiénes somos</h2>
+  <p>
+    Este sitio es operado por {SITIO.razonSocial}, RUT {SITIO.rut}, con domicilio en {SITIO.domicilio},
+    {SITIO.comuna}, {SITIO.region}. Puedes escribirnos a {SITIO.correo}.
+  </p>
+
+  <h2>2. Qué ofrecemos</h2>
+  <p>
+    Prestamos servicios de desarrollo y tecnología para pymes: sitios web y tiendas en línea, integración de pagos,
+    configuración de dominio, correo y nube, automatización y soporte. El detalle de cada trabajo se define en una
+    cotización o propuesta escrita.
+  </p>
+
+  <h2>3. Cotizaciones y aceptación</h2>
+  <ul>
+    <li>Cada cotización indica el alcance, el precio, la forma de pago y el plazo estimado.</li>
+    <li>La cotización tiene la vigencia que ella misma señala. Si no la indica, rige por 15 días corridos.</li>
+    <li>El trabajo comienza cuando aceptas la cotización por escrito (correo o WhatsApp) y se realiza el pago inicial acordado.</li>
+    <li>Los cambios al alcance original se cotizan aparte y se acuerdan antes de ejecutarse.</li>
+  </ul>
+
+  <h2>4. Precios y pagos</h2>
+  <p>
+    Los precios se informan en pesos chilenos y la cotización señala si incluyen o no IVA. Los pagos pueden hacerse por
+    transferencia bancaria o por los medios en línea que indiquemos en la cotización. Los servicios recurrentes, como
+    hosting, dominio o soporte mensual, se cobran según el período acordado.
+  </p>
+
+  <h2>5. Plazos</h2>
+  <p>
+    Los plazos son estimados y dependen también de que nos entregues a tiempo los contenidos, accesos y aprobaciones
+    necesarios. Si hay un retraso por cualquiera de las partes, lo conversaremos y reprogramaremos el trabajo de común acuerdo.
+  </p>
+
+  <h2>6. Propiedad de lo entregado</h2>
+  <ul>
+    <li>Una vez pagado el trabajo completo, el contenido y el diseño desarrollados a tu medida son tuyos.</li>
+    <li>Las herramientas de terceros que se usen (por ejemplo bibliotecas de código abierto, Cloudflare o Mercado Pago) siguen sujetas a sus propias licencias y condiciones.</li>
+    <li>Tu dominio y tus cuentas deben quedar a tu nombre. Podemos mostrar el trabajo terminado como referencia, salvo que nos pidas lo contrario.</li>
+  </ul>
+
+  <h2>7. Tus responsabilidades</h2>
+  <p>
+    Debes entregarnos información veraz y contar con el derecho de usar los textos, imágenes y marcas que nos pidas
+    publicar. Eres responsable de lo que vendes y publicas en tu sitio.
+  </p>
+
+  <h2>8. Responsabilidad</h2>
+  <p>
+    Nos hacemos responsables de ejecutar el trabajo con la diligencia propia de un servicio profesional. No podemos
+    asegurar resultados comerciales, como un número de ventas o una posición en Google, ni responder por interrupciones de
+    servicios de terceros fuera de nuestro control. Nuestra responsabilidad total por un trabajo no excederá el monto
+    pagado por ese trabajo, salvo lo que la ley no permita limitar.
+  </p>
+
+  <h2>9. Derechos del consumidor</h2>
+  <p>
+    Cuando corresponda, se aplica la Ley N° 19.496 sobre Protección de los Derechos de los Consumidores. Nada en estos
+    términos limita los derechos que esa ley te reconoce irrenunciablemente. Si algo no te parece bien, escríbenos
+    primero para buscar una solución.
+  </p>
+
+  <h2>10. Cambios en estos términos</h2>
+  <p>
+    Podemos actualizar estos términos. La fecha de la última actualización aparece al inicio de la página. Los trabajos ya
+    aceptados se rigen por los términos vigentes al momento de la aceptación.
+  </p>
+
+  <h2>11. Ley aplicable y tribunales</h2>
+  <p>
+    Estos términos se rigen por las leyes de Chile. Cualquier controversia se someterá a los tribunales ordinarios de
+    justicia de {SITIO.comuna}, sin perjuicio de los derechos que la ley otorga al consumidor.
+  </p>
+
+  <h2>12. Contacto</h2>
+  <p>Para consultas sobre estos términos escribe a {SITIO.correo} o por WhatsApp al {SITIO.whatsappVisible}.</p>
 </Legal>
