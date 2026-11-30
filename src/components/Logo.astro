@@ -1,8 +1,9 @@
 ---
 // Logo "Sol de Atacama": sol que asoma sobre el horizonte.
-interface Props { variante?: 'completo' | 'icono'; tono?: 'claro' | 'oscuro'; class?: string }
+interface Props { variante?: 'completo' | 'icono'; tono?: 'claro' | 'oscuro' | 'auto'; class?: string }
 const { variante = 'completo', tono = 'oscuro', class: clase } = Astro.props;
-const tinta = tono === 'oscuro' ? '#1f1b18' : '#f3e9dc';
+const tinta = tono === 'auto' ? 'currentColor' : tono === 'oscuro' ? '#1f1b18' : '#f3e9dc';
+const sub = tono === 'auto' ? 'currentColor' : tono === 'oscuro' ? '#6b5b4e' : '#e8a33d';
 ---
 {variante === 'icono' ? (
   <svg class={clase} viewBox="0 0 64 64" role="img" aria-label="Helios">
@@ -22,6 +23,6 @@ const tinta = tono === 'oscuro' ? '#1f1b18' : '#f3e9dc';
     </g>
     <line x1="10" y1="47" x2="54" y2="47" stroke={tinta} stroke-width="3.5" stroke-linecap="round" />
     <text x="70" y="42" font-family="Fraunces Variable, Georgia, serif" font-size="32" font-weight="420" fill={tinta} letter-spacing="-0.5">helios</text>
-    <text x="72" y="57" font-family="Inter Variable, sans-serif" font-size="8.5" font-weight="600" letter-spacing="2.6" fill={tono === 'oscuro' ? '#6b5b4e' : '#e8a33d'}>SERVICIOS SPA</text>
+    <text x="72" y="57" font-family="Inter Variable, sans-serif" font-size="8.5" font-weight="600" letter-spacing="2.6" fill={sub} opacity={tono === 'auto' ? 0.7 : 1}>SERVICIOS SPA</text>
   </svg>
 )}

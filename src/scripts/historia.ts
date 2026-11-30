@@ -13,6 +13,7 @@ const ESCENAS: Record<string, () => Promise<{ montar: MontarEscena }>> = {
 export function iniciarHistoria() {
   const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   montarEscenas(reducido);
+  temaDeBarra();
   if (reducido) return;
 
   // Títulos: cada palabra sube desde una máscara.
@@ -78,6 +79,22 @@ export function iniciarHistoria() {
   gsap.to('.amanecer__pista', {
     autoAlpha: 0,
     scrollTrigger: { trigger: '#amanecer', start: 'top top', end: '+=200', scrub: true },
+  });
+}
+
+// La barra superior cambia de tono según el capítulo que pasa por debajo.
+function temaDeBarra() {
+  const raiz = document.documentElement;
+  document.querySelectorAll<HTMLElement>('[data-barra]').forEach((seccion) => {
+    ScrollTrigger.create({
+      trigger: seccion,
+      start: 'top 40px',
+      end: 'bottom 40px',
+      onToggle: (st) => {
+        if (st.isActive) raiz.dataset.barra = seccion.dataset.barra;
+        else if (raiz.dataset.barra === seccion.dataset.barra) delete raiz.dataset.barra;
+      },
+    });
   });
 }
 

@@ -11,7 +11,7 @@ const wa = waLink(c6.mensajeWhatsapp);
 ---
 <Base titulo={META.titulo} descripcion={META.descripcion}>
   <header class="barra">
-    <a href="/" class="barra__logo" aria-label="Helios, inicio"><Logo tono="claro" /></a>
+    <a href="/" class="barra__logo" aria-label="Helios, inicio"><Logo tono="auto" /></a>
     <a class="barra__wa" href={wa} target="_blank" rel="noopener">WhatsApp</a>
   </header>
 
@@ -32,7 +32,7 @@ const wa = waLink(c6.mensajeWhatsapp);
     </section>
 
     <!-- 02 · El día a día -->
-    <section class="cap cap--problema" id="problema" aria-labelledby="t2">
+    <section class="cap cap--problema" data-barra="clara" id="problema" aria-labelledby="t2">
       <div class="envoltura problema__grilla">
         <div class="problema__fijo">
           <p class="etiqueta">{c2.etiqueta}</p>
@@ -51,7 +51,7 @@ const wa = waLink(c6.mensajeWhatsapp);
     </section>
 
     <!-- 03 · El cambio -->
-    <section class="cap cap--cambio" id="cambio" data-escena="transformacion" aria-labelledby="t3">
+    <section class="cap cap--cambio" data-barra="oscura" id="cambio" data-escena="transformacion" aria-labelledby="t3">
       <div class="cap__fijo">
         <canvas class="escena" aria-hidden="true"></canvas>
         <div class="envoltura cambio__texto">
@@ -72,7 +72,7 @@ const wa = waLink(c6.mensajeWhatsapp);
     </section>
 
     <!-- 04 · Servicios -->
-    <section class="cap cap--servicios" id="servicios" aria-labelledby="t4">
+    <section class="cap cap--servicios" data-barra="clara" id="servicios" aria-labelledby="t4">
       <div class="envoltura">
         <p class="etiqueta">{c4.etiqueta}</p>
         <h2 id="t4" class="titulo-cap" data-titulo>{c4.titulo}</h2>
@@ -89,7 +89,7 @@ const wa = waLink(c6.mensajeWhatsapp);
     </section>
 
     <!-- 05 · Proceso -->
-    <section class="cap cap--proceso" id="proceso" aria-labelledby="t5">
+    <section class="cap cap--proceso" data-barra="oscura" id="proceso" aria-labelledby="t5">
       <div class="envoltura">
         <p class="etiqueta etiqueta--arena">{c5.etiqueta}</p>
         <h2 id="t5" class="titulo-cap" data-titulo>{c5.titulo}</h2>
@@ -108,7 +108,7 @@ const wa = waLink(c6.mensajeWhatsapp);
     </section>
 
     <!-- 06 · Hablemos -->
-    <section class="cap cap--contacto" id="contacto" aria-labelledby="t6">
+    <section class="cap cap--contacto" data-barra="oscura" id="contacto" aria-labelledby="t6">
       <div class="envoltura contacto">
         <p class="etiqueta etiqueta--ambar">{c6.etiqueta}</p>
         <h2 id="t6" class="contacto__titulo" data-titulo>{c6.titulo}</h2>
@@ -134,8 +134,11 @@ const wa = waLink(c6.mensajeWhatsapp);
     position: fixed; inset: 0 0 auto; z-index: 20;
     display: flex; justify-content: space-between; align-items: center;
     padding: 1rem var(--margen);
-    mix-blend-mode: difference; color: #f3e9dc;
+    color: var(--arena);
+    transition: color 0.4s var(--ease), background-color 0.4s var(--ease);
   }
+  :global(html[data-barra='clara']) .barra { color: var(--carbon); background: rgba(243, 233, 220, 0.82); backdrop-filter: blur(8px); }
+  :global(html[data-barra='oscura']) .barra { background: rgba(31, 27, 24, 0.6); backdrop-filter: blur(8px); }
   .barra__logo :global(svg) { height: 40px; width: auto; }
   .barra__wa { font-weight: 600; font-size: 0.9rem; text-decoration: none; border-bottom: 1.5px solid currentColor; }
 
