@@ -20,7 +20,6 @@ const wa = waLink(c6.mensajeWhatsapp);
     <section class="cap cap--amanecer" id="amanecer" data-escena="sol" aria-labelledby="t1">
       <div class="cap__fijo">
         <canvas class="escena" aria-hidden="true"></canvas>
-        <div class="amanecer__horizonte" aria-hidden="true"></div>
         <div class="envoltura amanecer__texto">
           <p class="etiqueta" data-revelar>{c1.etiqueta}</p>
           <h1 id="t1" class="amanecer__titulo" data-titulo>{c1.titulo}</h1>
@@ -153,10 +152,10 @@ const wa = waLink(c6.mensajeWhatsapp);
   /* 01 */
   .cap--amanecer { background: var(--carbon); color: var(--arena); height: 200svh; }
   .cap--amanecer .cap__fijo { position: sticky; top: 0; }
-  .amanecer__horizonte {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 32%;
-    background: linear-gradient(180deg, #8f3518 0%, #4a2414 45%, var(--carbon) 100%);
-    opacity: 0.55; pointer-events: none;
+  .amanecer__texto::before {
+    content: ''; position: absolute; z-index: -1; inset: auto -40vw -10svh -40vw; height: 75%;
+    background: linear-gradient(0deg, rgba(31, 27, 24, 0.92) 0%, rgba(31, 27, 24, 0.7) 45%, rgba(31, 27, 24, 0) 100%);
+    pointer-events: none;
   }
   .amanecer__texto { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 16svh; gap: 1.2rem; align-items: flex-start; }
   .amanecer__titulo { font-size: clamp(2.8rem, 8.5vw, 7.5rem); max-width: 13ch; font-weight: 380; }
@@ -185,6 +184,8 @@ const wa = waLink(c6.mensajeWhatsapp);
   .cap--cambio .cap__fijo { position: sticky; top: 0; }
   .cap--cambio .bajada { color: #cdbba7; }
   .cambio__texto { position: relative; z-index: 2; padding-top: 18svh; }
+  /* En móvil el texto ocupa todo el ancho: la escena queda atrás, tenue, para no competir */
+  @media (max-width: 899px) { .cap--cambio .escena { opacity: 0.35; } }
   .pares { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 1rem; max-width: 36rem; }
   .par { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: baseline; padding-block: 0.8rem; border-bottom: 1px solid #4a3f37; }
   .par__antes { color: #8c7b6c; text-decoration: line-through; text-decoration-color: var(--terracota); }

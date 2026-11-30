@@ -150,6 +150,7 @@ export const montar: MontarEscena = (canvas, { reducido }) => {
   scene.add(new Points(geoEst, matEst));
 
   // Sol.
+  const SOL_ALTO = new Color('#fff4dc');
   const matSol = new MeshBasicMaterial({ color: C.terracota, fog: false, toneMapped: false });
   const sol = new Mesh(new SphereGeometry(11, 28, 18), matSol);
   scene.add(sol);
@@ -189,7 +190,8 @@ export const montar: MontarEscena = (canvas, { reducido }) => {
     // Sol: asoma ya en progreso 0 y sube.
     const sy = 13 + t * 48;
     sol.position.set(sunX, sy, -215);
-    tmpSol.copy(C.terracota).lerp(C.ambar, acotar(t * 1.4)).lerp(C.arena, t * 0.5);
+    // El disco siempre más claro que el halo: de ámbar intenso a blanco cálido.
+    tmpSol.copy(C.ambar).lerp(SOL_ALTO, acotar(t * 1.2));
     matSol.color.copy(tmpSol);
     cielo.uniforms.sunDir.value.set(sunX, sy, -215).normalize();
     // Luz.

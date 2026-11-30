@@ -75,6 +75,14 @@ export function iniciarHistoria() {
     });
   }
 
+  // 01: el texto se despide mientras el sol termina de subir (el cielo se aclara detrás).
+  gsap.to('.amanecer__texto', {
+    y: -80,
+    autoAlpha: 0,
+    ease: 'power1.in',
+    scrollTrigger: { trigger: '#amanecer', start: '25% top', end: '55% top', scrub: true },
+  });
+
   // La pista del amanecer desaparece al empezar a bajar.
   gsap.to('.amanecer__pista', {
     autoAlpha: 0,
@@ -107,6 +115,7 @@ function montarEscenas(reducido: boolean) {
 
     let escena: Escena | null = null;
     let cargando = false;
+    let disparador: ScrollTrigger | null = null;
 
     // Se carga solo cuando el capítulo está cerca: el JS de Three.js no bloquea la portada.
     const obs = new IntersectionObserver(
@@ -116,7 +125,8 @@ function montarEscenas(reducido: boolean) {
         try {
           const { montar } = await cargar();
           escena = montar(canvas, { reducido });
-          if (reducido) escena.setProgreso(0.6);
+          // Si la página se recargó a mitad de capítulo, parte desde el avance real.
+          escena.setProgreso(reducido ? 0.6 : (disparador?.progress ?? 0));
         } catch (err) {
           console.warn(`Escena ${nombre} no disponible`, err);
           canvas.remove();
@@ -127,7 +137,7 @@ function montarEscenas(reducido: boolean) {
     obs.observe(seccion);
 
     if (!reducido) {
-      ScrollTrigger.create({
+      disparador = ScrollTrigger.create({
         trigger: seccion,
         start: 'top top',
         end: 'bottom bottom',
