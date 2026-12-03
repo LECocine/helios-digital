@@ -13,14 +13,15 @@ import { SITIO } from '../data/sitio';
 
   <h2>2. Despacho físico</h2>
   <p>
-    Si un trabajo incluye un producto físico, lo despachamos desde {SITIO.comuna} a todo Chile mediante courier. El
-    courier y el tipo de servicio se informan al coordinar el pedido.
+    Si un trabajo incluye un producto físico, lo despachamos a todo Chile continental mediante courier. No hacemos
+    despachos a Isla de Pascua, Juan Fernández ni al extranjero. El courier y el tipo de servicio se informan al
+    coordinar el pedido.
   </p>
 
   <h2>3. Plazos estimados</h2>
   <ul>
     <li>Preparación del envío: se informa en la cotización, una vez confirmado el pago.</li>
-    <li>Tránsito: depende del courier y del destino. Entrega el número de seguimiento apenas despachemos.</li>
+    <li>Tránsito: depende del courier y del destino. Te enviamos el número de seguimiento apenas despachemos.</li>
     <li>Los plazos son estimados y pueden variar por causas ajenas a nosotros, como clima o cierres de rutas.</li>
   </ul>
 
@@ -30,7 +31,7 @@ import { SITIO } from '../data/sitio';
   <h2>5. Recepción</h2>
   <p>
     Revisa el paquete al recibirlo. Si llega dañado o incompleto, avísanos dentro de las 48 horas siguientes a
-    {SITIO.correo}, con fotos, para gestionarlo con el courier.
+    <a href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a>, con fotos, para gestionarlo con el courier.
   </p>
 
   <h2>6. Retracto, cambios y devoluciones</h2>
@@ -41,8 +42,8 @@ import { SITIO } from '../data/sitio';
     acuerdo, tienen las excepciones que la ley contempla. Si el producto o servicio presenta fallas, tienes los
     derechos de garantía legal que la ley te reconoce.
   </p>
-  <p>Para pedir un retracto o devolución escríbenos a {SITIO.correo} con tu nombre y el detalle de la compra.</p>
+  <p>Para pedir un retracto o devolución escríbenos a <a href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a> con tu nombre y el detalle de la compra.</p>
 
   <h2>7. Contacto</h2>
-  <p>Dudas sobre una entrega: {SITIO.correo} o WhatsApp {SITIO.whatsappVisible}.</p>
+  <p>Dudas sobre una entrega: <a href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a>.</p>
 </Legal>
