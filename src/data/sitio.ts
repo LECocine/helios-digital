@@ -4,7 +4,10 @@ export const SITIO = {
   razonSocial: 'Servicios Helios SpA',
   rut: '77.988.388-4',
   giro: 'Actividades de programación informática',
-  domicilio: 'Eleuterio Ramírez 2116, piso 2, oficina 2, Centro',
+  // Única mención de Calama en el sitio: la dirección legal, siempre con este formato.
+  direccion: 'Eleuterio Ramírez 2116, piso 2, oficina 2, Calama, Región de Antofagasta',
+  // Partes de la dirección para los datos estructurados de Google (no se muestran).
+  calle: 'Eleuterio Ramírez 2116, piso 2, oficina 2',
   comuna: 'Calama',
   region: 'Región de Antofagasta',
   dominio: 'helioswebs.site',

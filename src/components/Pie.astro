@@ -8,7 +8,7 @@ const anio = new Date().getFullYear();
     <div>
       <Logo tono="claro" class="pie__logo" />
       <p class="pie__dato">{SITIO.razonSocial} · RUT {SITIO.rut}</p>
-      <p class="pie__dato">{SITIO.domicilio}, {SITIO.comuna}, {SITIO.region}</p>
+      <p class="pie__dato">{SITIO.direccion}</p>
     </div>
     <nav aria-label="Enlaces legales" class="pie__links">
       <a href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a>
